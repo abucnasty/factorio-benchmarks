@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Factorio with mimalloc preloaded: the launcher every timing benchmark and research run uses.
+#
+# The game binary comes from FACTORIO_PATH: set in the environment, or read from a `.env` file in the benchmark
+# folder (one level up from this file). Copy the clock generator's `.env` there (it is git-ignored); never print it.
+# mimalloc is the official prebuilt release (https://github.com/microsoft/mimalloc/releases, v3.6.1 by default:
+# lib/libmimalloc.so). `~/.local/bin/mimalloc-update [tag]` installs a release; set MIMALLOC_SO for another path.
+# Every launch is written to ../launches.log (time, arguments) so the run order of a session is on record.
+# Nothing is written to stdout.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ -z "${FACTORIO_PATH:-}" ] && [ -f "$here/../.env" ]; then
+    FACTORIO_PATH="$(sed -n 's/^FACTORIO_PATH=//p' "$here/../.env" | head -1 | tr -d '"')"
+fi
+[ -n "${FACTORIO_PATH:-}" ] || { echo "FACTORIO_PATH is not set and no ../.env holds it" >&2; exit 1; }
+[ -x "$FACTORIO_PATH" ] || { echo "FACTORIO_PATH does not name a runnable game binary" >&2; exit 1; }
+MIMALLOC_SO="${MIMALLOC_SO:-$HOME/.local/lib/mimalloc/v3.6.1/lib/libmimalloc.so}"
+[ -f "$MIMALLOC_SO" ] || { echo "mimalloc not found at $MIMALLOC_SO (set MIMALLOC_SO)" >&2; exit 1; }
+printf '%s %s\n' "$(date '+%F %T.%N')" "$*" >> "$here/../launches.log"
+export MIMALLOC_ALLOW_LARGE_OS_PAGES=1   # allow large OS pages
+export MIMALLOC_PURGE_DELAY=-1           # never return unused pages to the OS
+export LD_PRELOAD="$MIMALLOC_SO${LD_PRELOAD:+:$LD_PRELOAD}"
+exec "$FACTORIO_PATH" "$@"

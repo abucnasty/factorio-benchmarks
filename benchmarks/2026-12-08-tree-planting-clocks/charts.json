@@ -1,0 +1,78 @@
+{
+  "defaults": {
+    "width": 1400,
+    "scale": 2,
+    "fontScale": 1.4,
+    "removeFirstTicks": 73320,
+    "aggregateStrategy": "average",
+    "sort": "input",
+    "valueLabels": true,
+    "summaryTable": false,
+    "namesFile": "names.txt",
+    "subtitle": "36,360 ticks measured, 10 runs a save, Factorio 2.1.24, mimalloc v3.6.1, CPU boost off"
+  },
+  "charts": [
+    {
+      "command": "summary",
+      "input": [
+        "results-A/unclocked-random_verbose_metrics.csv.zst:A",
+        "results-A/clocked-random-12060t_verbose_metrics.csv.zst:A",
+        "results-B/clocked-random-12060t_verbose_metrics.csv.zst:B",
+        "results-B/clocked-random-11500t_verbose_metrics.csv.zst:B",
+        "results-A/clocked-spiral-6060t_verbose_metrics.csv.zst:A",
+        "results-B/clocked-spiral-6060t_verbose_metrics.csv.zst:B",
+        "results-B/clocked-spiral-5800t_verbose_metrics.csv.zst:B"
+      ],
+      "errorBars": "ci95",
+      "height": 900,
+      "metrics": "wholeUpdate,entityUpdate,controlBehaviorUpdate,transportLinesUpdate,electricHeatFluidCircuitUpdate",
+      "titleOverride": "Whole update in Sessions A and B",
+      "output": "charts/1-whole-update.png"
+    },
+    {
+      "command": "ups",
+      "input": [
+        "results-A/unclocked-random_verbose_metrics.csv.zst:A",
+        "results-A/clocked-random-12060t_verbose_metrics.csv.zst:A",
+        "results-B/clocked-random-12060t_verbose_metrics.csv.zst:B",
+        "results-B/clocked-random-11500t_verbose_metrics.csv.zst:B",
+        "results-A/clocked-spiral-6060t_verbose_metrics.csv.zst:A",
+        "results-B/clocked-spiral-6060t_verbose_metrics.csv.zst:B",
+        "results-B/clocked-spiral-5800t_verbose_metrics.csv.zst:B"
+      ],
+      "errorBars": "ci95",
+      "height": 900,
+      "titleOverride": "Updates per second in Sessions A and B",
+      "output": "charts/2-ups.png"
+    },
+    {
+      "command": "summary",
+      "input": [
+        "results-A/unclocked-random_verbose_metrics.csv.zst",
+        "results-A/clocked-random-12060t_verbose_metrics.csv.zst",
+        "results-A/clocked-spiral-6060t_verbose_metrics.csv.zst"
+      ],
+      "baseline": "Unclocked (random)",
+      "height": 550,
+      "metrics": "wholeUpdate,entityUpdate,controlBehaviorUpdate,transportLinesUpdate,electricHeatFluidCircuitUpdate",
+      "titleOverride": "P1 and P3. Clocked designs compared with unclocked planting",
+      "output": "charts/3-vs-unclocked.png"
+    },
+    {
+      "command": "entity-summary",
+      "input": [
+        "results-A/unclocked-random_verbose_metrics.csv.zst:A",
+        "results-A/clocked-random-12060t_verbose_metrics.csv.zst:A",
+        "results-B/clocked-random-12060t_verbose_metrics.csv.zst:B",
+        "results-B/clocked-random-11500t_verbose_metrics.csv.zst:B",
+        "results-A/clocked-spiral-6060t_verbose_metrics.csv.zst:A",
+        "results-B/clocked-spiral-6060t_verbose_metrics.csv.zst:B",
+        "results-B/clocked-spiral-5800t_verbose_metrics.csv.zst:B"
+      ],
+      "topN": 4,
+      "height": 900,
+      "titleOverride": "Entity update in Sessions A and B",
+      "output": "charts/4-entity-update.png"
+    }
+  ]
+}
