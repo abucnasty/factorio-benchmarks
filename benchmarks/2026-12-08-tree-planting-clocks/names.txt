@@ -1,0 +1,6 @@
+# save file base name=label
+unclocked-random=Unclocked (random)
+clocked-random-12060t=Clocked random (12,060t)
+clocked-random-11500t=Clocked random (11,500t)
+clocked-spiral-6060t=Clocked spiral (6,060t)
+clocked-spiral-5800t=Clocked spiral (5,800t)
